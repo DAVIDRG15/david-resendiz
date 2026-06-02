@@ -313,10 +313,21 @@ h1 {
   border-radius: 6px 6px 0 0;
 }
 
-.chart span:nth-child(1) { height: 48%; }
-.chart span:nth-child(2) { height: 72%; }
-.chart span:nth-child(3) { height: 56%; }
-.chart span:nth-child(4) { height: 88%; }
+.chart span:nth-child(1) {
+  height: 48%;
+}
+
+.chart span:nth-child(2) {
+  height: 72%;
+}
+
+.chart span:nth-child(3) {
+  height: 56%;
+}
+
+.chart span:nth-child(4) {
+  height: 88%;
+}
 
 .booking-list {
   margin-top: 16px;
@@ -375,7 +386,7 @@ h1 {
 .projects-grid {
   display: grid;
   gap: 22px;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .project-card {
@@ -384,10 +395,6 @@ h1 {
   border-radius: 8px;
   box-shadow: 0 18px 50px rgba(20, 20, 20, 0.08);
   overflow: hidden;
-}
-
-.featured-project {
-  transform: translateY(-24px);
 }
 
 .project-visual {
@@ -401,16 +408,17 @@ h1 {
 
 .screenshot-visual {
   background: #e8f1ff;
-  min-height: 320px;
+  aspect-ratio: 16 / 7.8;
+  min-height: 0;
   overflow: hidden;
   position: relative;
 }
 
 .screenshot-visual img {
   display: block;
-  height: 100%;
+  height: calc(100% - 12px);
   inset: 0;
-  object-fit: cover;
+  object-fit: contain;
   object-position: top center;
   position: absolute;
   transition: transform 500ms ease;
@@ -480,7 +488,7 @@ h1 {
 }
 
 .project-content {
-  padding: 26px;
+  padding: 22px 26px 26px;
 }
 
 .tag {
@@ -712,10 +720,6 @@ h1 {
   .process-steps,
   .split {
     grid-template-columns: 1fr 1fr;
-  }
-
-  .featured-project {
-    transform: none;
   }
 
   .statement-section {
